@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>SEVisualEnhancer</AssemblyName>
+    <RootNamespace>SEVisualEnhancer</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\</OutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+
+  <!-- Method A: Auto-detect via Steam registry (推荐) -->
+  <PropertyGroup>
+    <SE_Base Condition="Exists('$(SE_Base)')">$(SE_Base)</SE_Base>
+    <SE_Base Condition="!Exists('$(SE_Base)') And Exists('C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers')">C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers</SE_Base>
+    <SE_Base Condition="!Exists('$(SE_Base)') And Exists('C:\Program Files\Steam\steamapps\common\SpaceEngineers')">C:\Program Files\Steam\steamapps\common\SpaceEngineers</SE_Base>
+    <SE_Base Condition="!Exists('$(SE_Base)') And Exists('D:\SteamLibrary\steamapps\common\SpaceEngineers')">D:\SteamLibrary\steamapps\common\SpaceEngineers</SE_Base>
+    <SE_Base Condition="!Exists('$(SE_Base)') And Exists('E:\SteamLibrary\steamapps\common\SpaceEngineers')">E:\SteamLibrary\steamapps\common\SpaceEngineers</SE_Base>
+    <SE_Base Condition="!Exists('$(SE_Base)') And Exists('E:\Program Files\Steam\steamapps\common\SpaceEngineers')">E:\Program Files\Steam\steamapps\common\SpaceEngineers</SE_Base>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(SE_Base)\Bin64\VRage.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\VRage.Game.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\VRage.Math.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\VRage.Library.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\VRage.Input.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\VRage.Render.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\Sandbox.Graphics.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\Sandbox.Common.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\Sandbox.Game.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\SpaceEngineers.Game.dll" Private="false" />
+    <Reference Include="$(SE_Base)\Bin64\SpaceEngineers.ObjectBuilders.dll" Private="false" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <!-- 如果找不到 Steam 目录，报错提示 -->
+  <Target Name="CheckSEPath" BeforeTargets="Build">
+    <Error Condition="!Exists('$(SE_Base)')" Text="找不到 Space Engineers 安装目录！请在 .csproj 中手动设置 SE_Base 属性，或在 Steam 中安装 Space Engineers。" />
+  </Target>
+</Project>
