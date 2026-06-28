@@ -1,6 +1,6 @@
 # SEVisualEnhancer
 
-基于 [Pulsar](https://github.com/SpaceGT/Pulsar) 的 Space Engineers 客户端插件，提供实体浏览器、准星目标详情、ESP 视觉增强、WeaponCore 弹道追踪等功能。
+基于 [Pulsar](https://github.com/SpaceGT/Pulsar) 的 Space Engineers 客户端插件，提供实体浏览器、准星目标详情、ESP 视觉增强等功能。
 
 ## 功能
 
@@ -50,19 +50,9 @@
 | 浮游物 | ✦ 星形 | MyFloatingObject |
 | 其他 | + 十字 | 未分类实体 |
 
-### WeaponCore 弹道追踪 (B 键)
-- 集成 WeaponCore API，追踪智能弹道（制导导弹）
-- 弹道当前位置标记（箭头形状）
-- 速度方向线（短线段显示飞行方向）
-- 位置历史轨迹（渐变线）
-- 弹药类型标签
-- 阵营颜色编码：青色=友方，黄色=敌方
-- 状态指示：显示 WeaponCore 连接状态
-
 ### 所有者与阵营检测
 - 网格：通过 `BigOwners[0]` 获取所有者
 - 角色：通过 `IdentityId` 或玩家对比获取
-- 本地玩家角色显示"自己"而非"未知"
 - 阵营关系检测：使用 `MyRelationsBetweenFactions` 枚举
 
 ### 武装网格检测
@@ -102,7 +92,6 @@ SEVisualEnhancer/
 ### 前置条件
 1. Steam 上安装 [Space Engineers](https://store.steampowered.com/app/244850)
 2. 下载 [Pulsar](https://github.com/SpaceGT/Pulsar/releases)（当前使用 v2.2.0 Legacy）
-3. （可选）安装 [WeaponCore](https://steamcommunity.com/workshop/filedetails/?id=3154371364) 以启用弹道追踪功能
 
 ### 部署步骤
 1. 编译插件或下载 Release 的 `SEVisualEnhancer.dll`
@@ -114,7 +103,7 @@ SEVisualEnhancer/
    ```xml
    <Plugin>SEVisualEnhancer.dll</Plugin>
    ```
-4. 通过 `Pulsar.exe` 启动游戏
+4. 通过 `Legacy.exe` 启动游戏
 
 ### 构建
 ```bash
